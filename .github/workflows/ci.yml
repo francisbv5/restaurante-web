@@ -18,6 +18,10 @@ jobs:
           cache: maven
       - name: Compilar y probar
         run: mvn -B clean verify
+      - name: Analisis estatico
+        run: |
+          mvn -B pmd:pmd
+          cat target/pmd.xml
       - name: Construir la imagen Docker
         run: docker build -t restaurante-web .
       - name: Probar el contenedor
